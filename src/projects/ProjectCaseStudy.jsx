@@ -64,7 +64,7 @@ function CaseTimeline({ updates }) {
   </section>;
 }
 
-export default function ProjectCaseStudy({ project, projects, onClose, onOpen }) {
+export default function ProjectCaseStudy({ project, projects, onClose, onOpen, preview = false }) {
   const titleRef = useRef(null);
   const copyTimer = useRef(0);
   const [shareStatus, setShareStatus] = useState('');
@@ -72,6 +72,7 @@ export default function ProjectCaseStudy({ project, projects, onClose, onOpen })
   const info = project.caseStudy ?? {};
   const references = referenceLinks.filter(([key]) => project.links?.[key]);
   const next = projects.length > 1 ? projects[(projects.findIndex(({ id }) => id === project.id) + 1) % projects.length] : null;
+  const localPreview = import.meta.env.DEV && preview;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -96,12 +97,16 @@ export default function ProjectCaseStudy({ project, projects, onClose, onOpen })
     if (event.key === 'Escape' && !event.target.closest('dialog[open]')) onClose();
   }}>
     <header className="project-case-header"><div className="container">
-      <a href="#projetos" onClick={onClose}><ArrowLeft size={18} aria-hidden="true" /> Voltar ao portfólio</a>
-      <button type="button" onClick={copyUrl}><Link2 size={16} aria-hidden="true" /> Copiar link</button>
-      <div className="project-case-share" role="status">
-        {shareStatus}
-        {showShareUrl && <input aria-label="Endereço do projeto" value={window.location.href} readOnly onFocus={(event) => event.currentTarget.select()} />}
-      </div>
+      <a href={localPreview ? '#/console' : '#projetos'} onClick={onClose}>
+        <ArrowLeft size={18} aria-hidden="true" /> {localPreview ? 'Voltar ao editor' : 'Voltar ao portfólio'}
+      </a>
+      {!localPreview && <>
+        <button type="button" onClick={copyUrl}><Link2 size={16} aria-hidden="true" /> Copiar link</button>
+        <div className="project-case-share" role="status">
+          {shareStatus}
+          {showShareUrl && <input aria-label="Endereço do projeto" value={window.location.href} readOnly onFocus={(event) => event.currentTarget.select()} />}
+        </div>
+      </>}
     </div></header>
     <main className="container project-case-main" id="conteudo-projeto">
       <div className="project-case-hero">

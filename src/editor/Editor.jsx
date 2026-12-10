@@ -129,7 +129,7 @@ export default function Editor({ onExit }) {
     finally { input.value = ''; }
   }
 
-  if (preview) return <ProjectCaseStudy key={preview.id} project={preview} projects={[preview]}
+  if (preview) return <ProjectCaseStudy key={preview.id} project={preview} projects={[preview]} preview
     onClose={event => { event?.preventDefault(); setPreview(null); }} onOpen={() => {}} />;
 
   return <main className="container editor-page">
