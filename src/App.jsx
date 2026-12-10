@@ -74,11 +74,16 @@ export default function App() {
     document.title = project ? `${project.name} | Murilo Francio` : homeTitle;
     if (home) {
       if (previous && !isHome(previous) && returnPoint.current?.hash === hash) {
-        const { y, node, focusTarget } = returnPoint.current;
+        const { y, node, focusTarget, scrollRestoration } = returnPoint.current;
         returnPoint.current = null;
         const target = focusTarget ? document.getElementById(focusTarget) : node;
-        window.scrollTo({ top: y, behavior: 'instant' });
-        target?.focus({ preventScroll: true });
+        // History traversal can scroll to the fragment after firing popstate.
+        const frame = window.requestAnimationFrame(() => {
+          window.scrollTo({ top: y, behavior: 'instant' });
+          target?.focus({ preventScroll: true });
+          window.history.scrollRestoration = scrollRestoration;
+        });
+        return () => window.cancelAnimationFrame(frame);
       } else if (firstLoad || (previous && !isHome(previous))) {
         const anchor = hash.slice(1);
         const target = document.getElementById(anchor || 'inicio');
@@ -105,10 +110,15 @@ export default function App() {
   function openProject(next, event, options = {}) {
     if (followsNativeLink(event)) return;
     event?.preventDefault?.();
-    if (home) returnPoint.current = {
-      hash, y: window.scrollY, node: event?.currentTarget || document.activeElement, focusTarget: options.focusTarget,
-    };
+    if (home) {
+      returnPoint.current = {
+        hash: getHash(), y: window.scrollY, node: event?.currentTarget || document.activeElement,
+        focusTarget: options.focusTarget, scrollRestoration: window.history.scrollRestoration,
+      };
+      window.history.scrollRestoration = 'manual';
+    }
     navigate(projectUrl(next.id), !home && Boolean(returnPoint.current));
+    if (home) window.history.scrollRestoration = returnPoint.current.scrollRestoration;
   }
 
   function closeProject(event) {
