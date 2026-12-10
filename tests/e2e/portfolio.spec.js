@@ -112,6 +112,7 @@ test('a navegação do navegador restaura a seleção de projetos', async ({ pag
   await page.goBack();
   await expect(page).toHaveURL(/#projetos$/);
   await expect(selected).toBeInViewport({ ratio: 0.85 });
+  await expect(selected).toBeFocused();
 });
 
 test('oferece comandos públicos, erros claros e histórico no terminal', async ({ page }) => {

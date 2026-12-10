@@ -97,14 +97,23 @@ export function ProjectCarousel({ projects, onOpen }) {
     };
   }, [last]);
 
+  function scrollToCard(index, behavior) {
+    const stage = stageRef.current;
+    if (!stage || !last) return false;
+    const geometry = stickyGeometry(trackRef.current, panelRef.current, last);
+    if (geometry) {
+      window.scrollTo({ top: geometry.start + index * geometry.step, behavior });
+      return true;
+    }
+    stage.scrollTo({ left: index * stage.clientWidth, behavior });
+    return false;
+  }
+
   const select = (index) => {
     const target = clamp(index, last);
     if (target === current) return;
-    const geometry = stickyGeometry(trackRef.current, panelRef.current, last);
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-    const stage = stageRef.current;
-    if (geometry) window.scrollTo({ top: geometry.start + target * geometry.step, behavior });
-    else stage.scrollTo({ left: target * stage.clientWidth, behavior });
+    scrollToCard(target, behavior);
   };
 
   const navigateByKey = (event) => {
@@ -133,7 +142,8 @@ export function ProjectCarousel({ projects, onOpen }) {
         role="group" aria-label="Cartões de projetos" tabIndex={last ? 0 : undefined} onKeyDown={navigateByKey}>
         {projects.map((project, index) => <div className="project-carousel-slide" key={project.id} data-project-slide={index}
           data-current={current === index} inert={current !== index} style={{ '--project-index': index }}>
-          <ProjectCard project={project} onOpen={onOpen} showImage={Math.abs(current - index) <= 1} />
+          <ProjectCard project={project} showImage={Math.abs(current - index) <= 1}
+            onOpen={(selected, event) => onOpen(selected, event, { restorePosition: () => scrollToCard(index, 'instant') })} />
         </div>)}
       </div>
       {last > 0 && last < 12 && <div className="project-carousel-markers" role="group" aria-label="Selecionar projeto">

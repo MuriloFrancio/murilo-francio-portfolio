@@ -74,16 +74,37 @@ export default function App() {
     document.title = project ? `${project.name} | Murilo Francio` : homeTitle;
     if (home) {
       if (previous && !isHome(previous) && returnPoint.current?.hash === hash) {
-        const { y, node, focusTarget, scrollRestoration } = returnPoint.current;
+        const { y, node, focusTarget, restorePosition, scrollRestoration } = returnPoint.current;
         returnPoint.current = null;
         const target = focusTarget ? document.getElementById(focusTarget) : node;
-        // History traversal can scroll to the fragment after firing popstate.
+        let observer;
+        let focusFrame;
+        function restoreFocus() {
+          const inactiveSlide = target?.closest('[data-project-slide][inert]');
+          if (inactiveSlide) {
+            observer = new MutationObserver(() => {
+              if (inactiveSlide.inert) return;
+              observer.disconnect();
+              target.focus({ preventScroll: true });
+            });
+            observer.observe(inactiveSlide, { attributes: true, attributeFilter: ['inert'] });
+          } else {
+            target?.focus({ preventScroll: true });
+          }
+        }
+        // Restore the viewport after native history handling, then let the carousel update its active slide.
         const frame = window.requestAnimationFrame(() => {
-          window.scrollTo({ top: y, behavior: 'instant' });
-          target?.focus({ preventScroll: true });
+          if (!restorePosition?.()) window.scrollTo({ top: y, behavior: 'instant' });
           window.history.scrollRestoration = scrollRestoration;
+          focusFrame = window.requestAnimationFrame(() => {
+            focusFrame = window.requestAnimationFrame(restoreFocus);
+          });
         });
-        return () => window.cancelAnimationFrame(frame);
+        return () => {
+          window.cancelAnimationFrame(frame);
+          window.cancelAnimationFrame(focusFrame);
+          observer?.disconnect();
+        };
       } else if (firstLoad || (previous && !isHome(previous))) {
         const anchor = hash.slice(1);
         const target = document.getElementById(anchor || 'inicio');
@@ -113,7 +134,8 @@ export default function App() {
     if (home) {
       returnPoint.current = {
         hash: getHash(), y: window.scrollY, node: event?.currentTarget || document.activeElement,
-        focusTarget: options.focusTarget, scrollRestoration: window.history.scrollRestoration,
+        focusTarget: options.focusTarget, restorePosition: options.restorePosition,
+        scrollRestoration: window.history.scrollRestoration,
       };
       window.history.scrollRestoration = 'manual';
     }
