@@ -1,0 +1,170 @@
+.tux {
+  --tux-ink: #e7edf9;
+  --tux-quiet: #b7c6dc;
+  --tux-accent: #92d5f2;
+  --tux-line: #344764;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: min(100% - 2rem, 74rem);
+  margin: 0 auto 0.75rem;
+  color: var(--tux-ink);
+}
+
+.tux-wanderer {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 68px;
+  pointer-events: none;
+}
+
+.tux-sprite { width: 100%; height: auto; overflow: visible; }
+.tux-sprite-character { transform-origin: center 86%; }
+.tux-pupils, .tux-eyes { transform-box: fill-box; transform-origin: center; }
+.tux-sparkles, .tux-dream, .tux-eyes-asleep { visibility: hidden; }
+.tux-foot-left, .tux-foot-right { transform-box: fill-box; transform-origin: center; }
+.tux-wing-left { transform-origin: 27px 50px; }
+.tux-wing-right { transform-origin: 69px 50px; }
+.tux-dock { position: relative; }
+
+.tux-launcher, .tux-tip button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--tux-line);
+  border-radius: 0.7rem;
+  padding: 0.5rem 0.75rem;
+  background: #111d31;
+  color: var(--tux-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tux-launcher { border-radius: 2rem; padding-inline: 0.9rem; }
+.tux button svg { flex-shrink: 0; color: var(--tux-accent); }
+.tux button:hover { background: #21334d; border-color: #6684a9; }
+.tux button:focus-visible { outline: 2px solid var(--tux-accent); outline-offset: 3px; }
+
+.tux-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 0.65rem);
+  z-index: 2;
+  width: min(19rem, 100vw - 2rem);
+  border: 1px solid var(--tux-line);
+  border-radius: 0.95rem;
+  background: #101b2e;
+  box-shadow: 0 12px 30px #05081290;
+  color: var(--tux-ink);
+  padding: 0.85rem;
+}
+
+.tux-tip-heading, .tux-tip-settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tux-tip .tux-tip-dismiss {
+  min-width: 44px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+}
+
+.tux-tip p { margin: 0.25rem 0 0.8rem; color: var(--tux-quiet); font-size: 0.9rem; line-height: 1.5; }
+.tux-tip .tux-terminal { width: 100%; margin-bottom: 0.55rem; color: var(--tux-accent); }
+.tux-tip-settings > button { flex: 1 1 auto; }
+
+.tux-wanderer[data-tux-state='sit'] .tux-sprite-character,
+.tux-wanderer[data-tux-state='sleep'] .tux-sprite-character { transform: scaleY(0.91); }
+.tux-wanderer[data-tux-state='sleep'] .tux-eyes { visibility: hidden; }
+.tux-wanderer[data-tux-state='sleep'] :is(.tux-eyes-asleep, .tux-dream),
+.tux-wanderer[data-tux-state='celebrate'] .tux-sparkles { visibility: visible; }
+.tux-wanderer[data-tux-state='point'] .tux-wing-right { transform: rotate(-60deg); }
+
+@media (min-width: 64rem) and (min-height: 34rem) {
+  .tux {
+    position: fixed;
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.9rem, env(safe-area-inset-bottom));
+    z-index: 30;
+    width: auto;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .tux-dock { pointer-events: auto; }
+  .tux-launcher { box-shadow: 0 5px 20px #05081270; }
+
+  .tux-wanderer {
+    position: fixed;
+    right: max(0.8rem, env(safe-area-inset-right));
+    bottom: calc(max(0.9rem, env(safe-area-inset-bottom)) + 3.2rem);
+    transform: translate3d(var(--tux-x, 0), var(--tux-y, 0), 0);
+    transition: transform var(--tux-travel, 0ms) ease-in-out;
+  }
+
+  .tux-sprite { transform: scaleX(var(--tux-facing, -1)); }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tux-wanderer:is([data-tux-state='walk'], [data-tux-state='run']) .tux-sprite-character {
+    animation: tux-step 460ms ease-in-out infinite;
+  }
+
+  .tux-wanderer[data-tux-state='run'] .tux-sprite-character { animation-duration: 235ms; }
+  .tux-wanderer:is([data-tux-state='walk'], [data-tux-state='run']) :is(.tux-foot-left, .tux-foot-right) {
+    animation: tux-feet 460ms ease-in-out infinite;
+  }
+
+  .tux-wanderer:is([data-tux-state='walk'], [data-tux-state='run']) .tux-foot-right { animation-delay: -230ms; }
+  .tux-wanderer[data-tux-state='look'] .tux-pupils { animation: tux-look 1.55s ease-in-out; }
+  .tux-wanderer[data-tux-state='wave'] .tux-wing-right { animation: tux-wave 600ms ease-in-out 3; }
+  .tux-wanderer[data-tux-state='celebrate'] .tux-sprite-character { animation: tux-jump 650ms ease-in-out 3; }
+  .tux-wanderer[data-tux-state='sleep'] .tux-sprite-character { animation: tux-breathe 2.8s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tux-wanderer { transition: none; }
+}
+
+@keyframes tux-step {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: translateY(-2px) rotate(4deg); }
+}
+
+@keyframes tux-feet {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes tux-look {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(2px); }
+  65% { transform: translateX(-3px); }
+}
+
+@keyframes tux-wave {
+  0%, 100% { transform: rotate(-35deg); }
+  45% { transform: rotate(-80deg); }
+}
+
+@keyframes tux-jump {
+  0%, 100% { transform: translateY(0) scaleY(0.96); }
+  45% { transform: translateY(-12px) scaleY(1.02); }
+}
+
+@keyframes tux-breathe {
+  0%, 100% { transform: scaleY(0.91); }
+  50% { transform: scaleY(0.94); }
+}

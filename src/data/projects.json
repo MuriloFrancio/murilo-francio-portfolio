@@ -1,0 +1,276 @@
+[
+  {
+    "id": "cloud-telescope",
+    "name": "Cloud Telescope",
+    "category": "Análise de redes",
+    "type": "Acadêmico",
+    "status": "Em andamento",
+    "progress": null,
+    "featured": true,
+    "published": true,
+    "priority": "Alta",
+    "icon": "network",
+    "phase": "Organização dos resultados",
+    "updatedAt": "",
+    "summary": "Estudo de tráfego não solicitado observado por telescópios de rede, com análise de capturas PCAP e agrupamento de perfis em Python.",
+    "details": "A radiação de fundo da Internet (Internet Background Radiation, ou IBR) é composta por tráfego que chega a blocos de endereços monitorados por telescópios de rede. O projeto trabalha com o Dataset 3 do Cloud Telescope e organiza essas observações em métricas, séries temporais e perfis de atividade.",
+    "technologies": [
+      "Python",
+      "PCAP",
+      "pandas",
+      "K-Means",
+      "Wireshark"
+    ],
+    "highlights": [
+      "Análise de protocolos e portas",
+      "Amostragem e exploração de perfis",
+      "Clusterização de padrões comportamentais"
+    ],
+    "links": {
+      "github": "https://github.com/MuriloFrancio/analise-ip-s-cloud-telescope",
+      "demo": "",
+      "docs": "https://github.com/MuriloFrancio/analise-ip-s-cloud-telescope#refer%C3%AAncia-do-estudo-realizado"
+    },
+    "updates": [
+      {
+        "id": "ct-1",
+        "date": "",
+        "text": "Desenvolvimento do fluxo de auditoria de capturas e agrupamento de perfis."
+      },
+      {
+        "id": "ct-2",
+        "date": "",
+        "text": "Organização do repositório e documentação em andamento."
+      }
+    ],
+    "caseStudy": {
+      "challenge": "Transformar um grande volume de capturas em observações comparáveis e identificar quais características de atividade distinguem os perfis da amostra.",
+      "approach": "Escrevi scripts em Python para auditar os arquivos PCAP, agregar contagens por protocolo e por endereço IP e reconstruir o histórico temporal de uma amostra estratificada por volume de atividade.",
+      "findings": "A amostra de 60.000 endereços IP foi organizada em sete perfis. Os grupos ajudam a descrever diferenças de volume, frequência e composição do tráfego no período observado. A interpretação se limita às características medidas na amostra.",
+      "nextSteps": "Revisar os gráficos, documentar parâmetros e decisões de amostragem e organizar o notebook introdutório com os resultados que podem ser apresentados publicamente.",
+      "architecture": "Auditoria das capturas PCAP\nAgregação de métricas de tráfego\nAmostragem e reconstrução de históricos\nAgrupamento e análise temporal",
+      "captures": "A etapa de auditoria contabilizou 21.326 arquivos PCAP na execução integral descrita no repositório do estudo.",
+      "metrics": "A mesma execução registrou 541.251.904 pacotes e 1.865.111 IPs de origem distintos. Essas contagens descrevem o conjunto auditado. A etapa de agrupamento usa uma amostra desse conjunto.",
+      "clustering": "Na configuração de sete grupos com K-Means, a documentação registra Silhouette de aproximadamente 0,387 e ARI de aproximadamente 0,998 na comparação entre sementes. São medidas de separação interna e estabilidade dessa execução."
+    }
+  },
+  {
+    "id": "cybersecurity-lab",
+    "name": "Cybersecurity Lab",
+    "category": "Segurança de aplicações",
+    "type": "Laboratório",
+    "status": "Em andamento",
+    "progress": null,
+    "featured": true,
+    "published": true,
+    "priority": "Alta",
+    "icon": "shield",
+    "phase": "Testes práticos em ambiente controlado",
+    "updatedAt": "",
+    "summary": "Laboratório para estudar requisições HTTP, validações e respostas de aplicações web em um ambiente controlado.",
+    "details": "Uso o OWASP Juice Shop como aplicação de treinamento em um ambiente de laboratório. O foco é observar o fluxo entre navegador e servidor, documentar as respostas e entender o papel das validações da aplicação.",
+    "technologies": [
+      "OWASP Juice Shop",
+      "HTTP",
+      "Docker",
+      "Linux"
+    ],
+    "highlights": [
+      "Observação de requisições e respostas",
+      "Testes em aplicação de treinamento",
+      "Registro dos comportamentos observados"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "docs": ""
+    },
+    "updates": [
+      {
+        "id": "lab-1",
+        "date": "",
+        "text": "Laboratório de segurança web iniciado."
+      }
+    ],
+    "caseStudy": {
+      "challenge": "Entender como requisições, validações e respostas se relacionam em uma aplicação web.",
+      "approach": "Observar os fluxos HTTP da aplicação de treinamento em um laboratório local e registrar os comportamentos para análise.",
+      "findings": "Os primeiros exercícios ajudaram a distinguir a resposta do servidor do comportamento exibido no navegador. A documentação das observações está em andamento.",
+      "nextSteps": "Organizar as anotações e selecionar registros ilustrativos do ambiente de treinamento para a galeria."
+    }
+  },
+  {
+    "id": "r2-management",
+    "name": "Sistema R2",
+    "category": "Desenvolvimento web",
+    "type": "Desenvolvimento",
+    "status": "Em andamento",
+    "progress": null,
+    "featured": false,
+    "published": true,
+    "priority": "Média",
+    "icon": "code",
+    "phase": "Refatoração e validação",
+    "updatedAt": "",
+    "summary": "Refatoração de uma aplicação Flask com foco em serviços, permissões e testes de regressão.",
+    "details": "O trabalho envolve organizar o backend, revisar as responsabilidades dos módulos e manter testes para as regras de autenticação, acesso e validação.",
+    "technologies": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "JavaScript",
+      "unittest"
+    ],
+    "highlights": [
+      "Organização dos módulos de backend",
+      "Controles de acesso e validação",
+      "Testes de regressão"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "docs": ""
+    },
+    "updates": [
+      {
+        "id": "r2-1",
+        "date": "",
+        "text": "Revisão das regras de autenticação e módulos de serviços."
+      }
+    ],
+    "caseStudy": {
+      "challenge": "Facilitar a manutenção de uma aplicação existente e tornar as regras de acesso mais fáceis de verificar.",
+      "approach": "Separar responsabilidades em módulos de serviço e revisar validações e permissões com apoio de testes de regressão."
+    }
+  },
+  {
+    "id": "aws-threat-hunting",
+    "name": "AWS Threat Hunting",
+    "category": "Segurança em nuvem",
+    "type": "Workshop",
+    "status": "Concluído",
+    "progress": 100,
+    "featured": false,
+    "published": true,
+    "priority": "Média",
+    "icon": "cloud",
+    "phase": "Workshop e prática introdutória concluídos",
+    "updatedAt": "2026-10-28",
+    "summary": "Workshop e laboratório introdutório sobre a investigação de atividades suspeitas em ambientes AWS.",
+    "details": "Participei do workshop Behavioral Baselining for Malicious Activity e fiz os exercícios iniciais de Threat Hunting em laboratório.",
+    "technologies": [
+      "AWS",
+      "Threat Hunting",
+      "Cloud Security"
+    ],
+    "highlights": [
+      "Introdução à análise comportamental",
+      "Primeiros passos em laboratório",
+      "Exploração guiada dos conceitos"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "docs": ""
+    },
+    "updates": [
+      {
+        "id": "aws-1",
+        "date": "2026-10-28",
+        "text": "Participação no workshop e prática introdutória concluídas."
+      }
+    ],
+    "caseStudy": {
+      "challenge": "Entender como uma referência de comportamento ajuda a formular hipóteses de investigação em ambientes AWS.",
+      "approach": "Acompanhei a apresentação do método no workshop e pratiquei os primeiros passos em laboratório guiado.",
+      "findings": "A atividade ajudou a entender como comparar uma observação com o comportamento esperado antes de seguir uma hipótese de investigação.",
+      "nextSteps": "Aprofundar o estudo de logs e cenários de detecção em nuvem com novos exercícios de laboratório."
+    }
+  },
+  {
+    "id": "homelab",
+    "name": "Infrastructure Homelab",
+    "category": "Infraestrutura e redes",
+    "type": "Laboratório",
+    "status": "Em andamento",
+    "progress": null,
+    "featured": false,
+    "published": true,
+    "priority": "Média",
+    "icon": "server",
+    "phase": "Expansão e experimentação",
+    "updatedAt": "",
+    "summary": "Laboratório doméstico para estudar virtualização, serviços de rede e administração de sistemas.",
+    "details": "Uso o Proxmox VE para criar máquinas virtuais, estudar a administração de sistemas Linux e testar serviços de rede em um ambiente isolado.",
+    "technologies": [
+      "Proxmox VE",
+      "Linux",
+      "Virtualização",
+      "Redes"
+    ],
+    "highlights": [
+      "Criação de máquinas virtuais",
+      "Testes de serviços e redes",
+      "Ambiente isolado para estudos"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "docs": ""
+    },
+    "updates": [
+      {
+        "id": "home-1",
+        "date": "",
+        "text": "Homelab ativo para experimentação."
+      }
+    ],
+    "caseStudy": {
+      "challenge": "Montar um ambiente de estudo para praticar virtualização, redes e administração Linux.",
+      "approach": "Criar máquinas virtuais no Proxmox VE e usá-las para experimentar serviços e configurações de rede."
+    }
+  },
+  {
+    "id": "esp32-control-deck",
+    "name": "ESP32-S3 Control Deck",
+    "category": "Hardware e IoT",
+    "type": "Pessoal",
+    "status": "Planejado",
+    "progress": null,
+    "featured": false,
+    "published": true,
+    "priority": "Média",
+    "icon": "cpu",
+    "phase": "Definição das integrações",
+    "updatedAt": "",
+    "summary": "Painel físico com tela integrada, atalhos e comunicação com o computador.",
+    "details": "Projeto planejado com ESP32-S3 e tela colorida. A ideia é explorar o desenho de uma interface de atalhos e a comunicação do dispositivo com o computador.",
+    "technologies": [
+      "ESP32-S3",
+      "IoT",
+      "Interfaces",
+      "Automação"
+    ],
+    "highlights": [
+      "Desenho de interface",
+      "Integração com computador",
+      "Prototipagem"
+    ],
+    "links": {
+      "github": "",
+      "demo": "",
+      "docs": ""
+    },
+    "updates": [
+      {
+        "id": "esp-1",
+        "date": "",
+        "text": "Definição inicial do hardware e dos requisitos."
+      }
+    ],
+    "caseStudy": {
+      "challenge": "Definir como um painel físico pode reunir atalhos e apresentar informações numa tela compacta.",
+      "nextSteps": "Definir as integrações com o computador e preparar o primeiro protótipo da interface."
+    }
+  }
+]
